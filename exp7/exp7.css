@@ -1,0 +1,45 @@
+body {
+    font-family: Georgia, serif;
+    margin: 8px;
+    background-color: white;
+}
+
+.container {
+    border: 2px solid black;
+    padding: 8px;
+    width: 88%;
+    height: 190px;
+    margin: 5px auto;
+}
+
+header {
+    background-color: #d3d1d1;
+    text-align: center;
+    padding: 17px;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+header span {
+    color: red;
+}
+
+nav {
+    margin-bottom: 10px;
+}
+
+nav a {
+    display: inline-block;
+    text-decoration: none;
+    padding: 10px 6px;
+    margin-right: 8px;
+    color: #514078;
+}
+
+.main-nav a {
+    background-color: lightblue;
+}
+
+.user-nav a {
+    background-color: lightgreen;
+}
