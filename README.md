@@ -25,13 +25,9 @@ I enjoy learning new technologies, building projects, solving problems, and expl
 
 ### 📊 GitHub Statistics
 
-<p>
-  <img src="https://github-readme-stats.vercel.app/api?username=jaiswalkanha363-design&show_icons=true&theme=tokyonight" />
-</p>
+![GitHub Stats](https://github-readme-stats.vercel.app/api?username=jaiswalkanha363-design&show_icons=true&theme=tokyonight)
 
-<p>
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=jaiswalkanha363-design&layout=compact&theme=tokyonight" />
-</p>
+![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=jaiswalkanha363-design&layout=compact&theme=tokyonight)
 
 ### 🌐 Connect With Me
 
