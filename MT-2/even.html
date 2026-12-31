@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotel Room Booking</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #dcd9d0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+
+    .card {
+      background-color: #f3f2ef;
+      width: 100%;
+      max-width: 720px;
+      border-radius: 10px;
+      border-top: 6px solid #8a5634;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      padding: 28px 34px 32px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #6b4e38;
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    fieldset {
+      border: 1px solid #c9c7c1;
+      border-radius: 6px;
+      padding: 18px 20px 20px;
+      margin-bottom: 18px;
+    }
+
+    legend {
+      color: #6f6c66;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 20px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .field.full-width {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      color: #3f3d39;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      color: #333;
+      background-color: #ecebe7;
+      border: 1.5px solid #596057;
+      border-radius: 5px;
+      outline: none;
+    }
+
+    input.valid {
+      border-color: #5a6b54;
+    }
+
+    input.invalid {
+      border-color: #9e4b3c;
+      background-color: #f4efec;
+    }
+
+    input:focus,
+    select:focus {
+      box-shadow: 0 0 0 2px rgba(138, 86, 52, 0.2);
+    }
+
+    .error-msg {
+      color: #7c4a3e;
+      font-size: 0.78rem;
+      margin-top: 5px;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    button {
+      padding: 11px 24px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: #9a5d34;
+      color: #ffffff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-primary:hover {
+      background-color: #844e2a;
+    }
+
+    .btn-secondary {
+      background-color: #dad7cf;
+      color: #3d3b37;
+    }
+
+    .btn-secondary:hover {
+      background-color: #ccc8be;
+    }
+
+    @media (max-width: 600px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Hotel Room Booking</h1>
+
+    <form>
+      <fieldset>
+        <legend>Guest Details</legend>
+        <div class="grid-2">
+          <div class="field">
+            <label for="fullName">Full Name</label>
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              class="valid"
+              value="Tarun Jaiswal"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="valid"
+              value="tarun@example.com"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="pinCode">PIN Code</label>
+            <input
+              type="text"
+              id="pinCode"
+              name="pinCode"
+              class="invalid"
+              value="110000"
+              pattern="\d{6}"
+              required
+            />
+            <span class="error-msg">PIN code must have 6 digits</span>
+          </div>
+
+          <div class="field">
+            <label for="guests">Number of Guests</label>
+            <input
+              type="number"
+              id="guests"
+              name="guests"
+              class="invalid"
+              value="10"
+              min="1"
+              max="10"
+              required
+            />
+            <span class="error-msg">Choose between 1 and 10 guests</span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Stay Details</legend>
+        <div class="grid-2">
+          <div class="field">
+            <label for="checkIn">Check-in Date</label>
+            <input
+              type="date"
+              id="checkIn"
+              name="checkIn"
+              class="valid"
+              value="2027-03-10"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="checkOut">Check-out Date</label>
+            <input
+              type="date"
+              id="checkOut"
+              name="checkOut"
+              class="valid"
+              value="2027-03-12"
+              required
+            />
+          </div>
+
+          <div class="field full-width">
+            <label for="roomType">Room Type</label>
+            <select id="roomType" name="roomType" required>
+              <option value="" selected>-- Select a room --</option>
+              <option value="standard">Standard Room</option>
+              <option value="deluxe">Deluxe Room</option>
+              <option value="suite">Suite</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit" class="btn-primary">Book Now</button>
+        <button type="reset" class="btn-secondary">Reset</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
